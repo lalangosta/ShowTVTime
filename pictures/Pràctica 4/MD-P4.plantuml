@@ -1,0 +1,168 @@
+@startuml
+
+class Catàleg
+
+class ContingutDigital {
+titol : String
+descripcio : String
+imatge : Image
+anyPrimeraEmissio: Integer
+idioma: String
+durada: Integer
+cost: Float
+productora: String
+valoracioIMDb: Float
+estrelles: Float
+}
+
+class "Pel·lícula"  #aliceblue;line:blue;line.bold;text:blue {
+numValoracions: Float
+}
+
+class Serie #aliceblue;line:blue;line.bold;text:blue
+
+class Temporada #aliceblue;line:blue;line.bold;text:blue {
+  numTemporada : Integer
+  anyEstrena : Integer
+  valoracioIMDb: Float
+  estrelles: Float
+}
+
+class Episodi #aliceblue;line:blue;line.bold;text:blue {
+numEpisodi: Integer
+nomEpisodi : String
+durada : Integer
+descripcio : String
+idioma : String
+imatge : Image
+dataPrimeraEmisió: Date
+horaPrimeraEmisió: Float
+valoracioIMDb: Float
+estrelles: Float
+numValoracions: Float
+}
+
+class Plataforma {
+nomPlataforma : String
+}
+
+class Personatge {
+nomFictici: String
+}
+
+class Temàtica  #aliceblue;line:blue;line.bold;text:blue{
+nomTematica: String
+}
+
+class Actor {
+nomReal: String
+nomArtistic: String
+dataNaixement: Date
+llocNaixement: String
+}
+
+class Direcció {
+nomDirector : String
+dataNaixement: Date
+llocNaixement: String
+}
+
+class Persona  #aliceblue;line:blue;line.bold;text:blue{
+correuElectronic : String
+contrasenya : String
+nomPerfil : String
+numeroMobil: Integer
+}
+
+class GrupInterès  {
+nomGrup : String
+}
+
+class showTVTime
+
+
+class Member {
+puntuació: Float
+}
+
+class Comentari {
+puntuació: Float
+descripcio: String
+}
+
+class JocEntrada
+
+class Pregunta {
+pregunta: String
+categoria: String
+}
+
+class Resposta {
+esCorrecta: Boolean
+}
+
+class Valoracio {
+puntuacio: Float
+}
+
+class Visualitzacio {
+Data: Date
+}
+
+class Adscripció
+class EstatAdscripció
+class Follower
+
+
+
+showTVTime "1"-right- "*" Persona: enregistra
+showTVTime "1" *-- "1" "Catàleg": disposa
+
+Catàleg "1" *-- "1..*" "ContingutDigital": conté
+Persona "*" -left- "1" "Catàleg": cerca
+
+ContingutDigital <|-- "Pel·lícula"
+ContingutDigital <|-- "Serie"
+
+ContingutDigital "*" -- "1..*" Personatge: hiSurt
+ContingutDigital "*" -right- "1..*" Temàtica: té
+ContingutDigital "*" o-- "*" Plataforma: esPotVeureA
+ContingutDigital "5.. *"-- "1..*" GrupInterès: té
+
+Serie "1" *-- "1..*" Temporada: té
+Temporada "1" *-- "1..*"Episodi: té
+"Pel·lícula" "*" -- "1..*" Direcció: ésDirigidaPer
+Episodi "*" -left- "1..*" Direcció: ésDirigitPer
+Personatge "*" -left- "1..*" Actor: l'interpreta
+
+
+GrupInterès"1"-- "1..*" Member: format per
+Adscripció "*"-down- "1" EstatAdscripció: està
+Member -up-|> EstatAdscripció
+Follower -up-|> EstatAdscripció
+Persona "*" -- "0..10" Adscripció: comAFollower
+Persona "*" -- "*" Adscripció: comAMember
+Persona "*" -- "*" Valoracio: fa
+Valoracio "*"-- "1" "ContingutValorable": referentA
+"Pel·lícula" --|> "ContingutValorable"
+Episodi --|> "ContingutValorable"
+
+
+Persona "1"-- "*" Comentari: fa
+Comentari "*"-- "1" "Pel·lícula": comenta
+Comentari "*"-- "1" "Episodi": comenta
+
+GrupInterès "1" -- "1" "JocEntrada": té
+Pregunta "1" *-- "4" Resposta: planteja
+Pregunta "1" *-- "1" Resposta: esCorrecta
+Persona "*" -- "*" "JocEntrada": juga
+Pregunta -up-|> JocEntrada
+CodiEntrada -up-|> JocEntrada
+Ruleta -up-|> JocEntrada
+Visualitzacio "*" -- "1" "ContingutDigital": referentA
+Persona "*" -- "*" Visualitzacio: marca
+Adscripció "*" -- "1" "GrupInterès": referentA
+Follower "*" -- "1" "GrupInterès": segueix
+Member "*" -- "*" "CodiEntrada": envia
+
+@enduml

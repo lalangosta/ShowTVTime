@@ -1,0 +1,397 @@
+@startuml
+
+top to bottom direction
+skinparam linetype ortho
+
+package ub.edu {
+
+class AppMain
+
+package model.exceptions {
+    class ContingutNoExisteixException
+    class CantBeMemberException
+    class DuplicateEpisodiException
+    class DuplicateGrupInteresException
+    class DuplicateTemporadaException
+    class FollowingException
+    class FormatIncorrecteException
+    class MemberExistsException
+    class MemberNotFoundException
+    class NotAvailableGroupException
+    class NotAvailableGroupsException
+    class NotAvailableMovieException
+    class NotAvailableShowException
+    class NotSecurePasswordException
+    class PersonaExistsException
+    class PersonaNotFoundException
+    class SeasonNotFoundException
+    class ShowWithoutSeasonsException
+    class TematicaExistException
+    class WrongPasswordException
+}
+
+package controller {
+    class Controller
+    enum MessagesCAT << enumeration >>
+    class SessionMemory
+}
+
+package resources.dao {
+    interface DAO<T> << interface >>
+    interface DAOEntity<T> << interface >>
+    interface DAOEpisodi << interface >>
+    class DAOEpisodiDB
+    class DAOEpisodiMOCK
+    interface DAOGrupInteres << interface >>
+    class DAOGrupInteresDB
+    class DAOGrupInteresMOCK
+    interface DAOPelicula << interface >>
+    class DAOPeliculaDB
+    class DAOPeliculaMOCK
+    interface DAOPersona << interface >>
+    class DAOPersonaDB
+    class DAOPersonaMOCK
+    interface DAOPregunta << interface >>
+    class DAOPreguntaDB
+    class DAORelacioDB<T>
+    interface DAORelacioFollowerGrupInteres << interface >>
+    class DAORelacioFollowerGrupInteresDB
+    class DAORelacioFollowerGrupInteresMOCK
+    interface DAORelacioGrupInteresCategoriaPregunta << interface >>
+    class DAORelacioGrupInteresCategoriaPreguntaDB
+    interface DAORelacioGrupInteresPelicula << interface >>
+    class DAORelacioGrupInteresPeliculaDB
+    interface DAORelacioGrupInteresSerie << interface >>
+    class DAORelacioGrupInteresSerieDB
+    class DAORelacioGrupInteresSerieMOCK
+    class DAORelacioMOCK<T>
+    interface DAORelacioMembreGrupInteres << interface >>
+    class DAORelacioMembreGrupInteresDB
+    class DAORelacioMembreGrupInteresMOCK
+    interface DAORelacioPersonaEpisodiValoracioEstrelles << interface >>
+    class DAORelacioPersonaEpisodiValoracioEstrellesDB
+    interface DAORelacioPersonaEpisodiValoracioLikes << interface >>
+    class DAORelacioPersonaEpisodiValoracioLikesDB
+    interface DAORelacioPersonaEpisodiValoracioPunts << interface >>
+    class DAORelacioPersonaEpisodiValoracioPuntsDB
+    interface DAORelacioPersonaPeliculaValoracioEstrelles << interface >>
+    class DAORelacioPersonaPeliculaValoracioEstrellesDB
+    interface DAORelacioPersonaPeliculaValoracioLikes << interface >>
+    class DAORelacioPersonaPeliculaValoracioLikesDB
+    interface DAORelacioPersonaPeliculaValoracioPunts << interface >>
+    class DAORelacioPersonaPeliculaValoracioPuntsDB
+    interface DAORelacioPersonaWatchedEpisodi << interface >>
+    class DAORelacioPersonaWatchedEpisodiDB
+    interface DAORelacioPersonaWatchedPelicula << interface >>
+    class DAORelacioPersonaWatchedPeliculaDB
+    interface DAORelacioPersonaWatchedSerie << interface >>
+    class DAORelacioPersonaWatchedSerieDB
+    interface DAORelacioPersonaWatchedTemporada << interface >>
+    class DAORelacioPersonaWatchedTemporadaDB
+    interface DAORelacioPreguntaResposta << interface >>
+    interface DAORelacioTematicaGrupInteres << interface >>
+    class DAORelacioTematicaGrupInteresDB
+    class DAORelacioTematicaGrupInteresMOCK
+    interface DAORelacioTematicaPelicula << interface >>
+    class DAORelacioTematicaPeliculaDB
+    class DAORelacioTematicaPeliculaMOCK
+    interface DAORelacioTematicaSerie << interface >>
+    class DAORelacioTematicaSerieDB
+    class DAORelacioTematicaSerieMOCK
+    interface DAOResposta << interface >>
+    class DAORespostaDB
+    interface DAOSerie << interface >>
+    class DAOSerieDB
+    class DAOSerieMOCK
+    interface DAOTematica << interface >>
+    class DAOTematicaDB
+    class DAOTematicaMOCK
+    interface DAOTemporada << interface >>
+    class DAOTemporadaDB
+    class DAOTemporadaMOCK
+}
+
+package view {
+    class ComboBoxItemWrap<T>
+    class Vista
+    class Escena
+    class EscenaEpisodiDetalls
+    class EscenaEpisodisSelector
+    enum EscenaFactory << enumeration >>
+    class EscenaInvitacioCodi
+    class EscenaLogin
+    class EscenaMain
+    class EscenaMenuAccessos
+    class EscenaPelliculaDetalls
+    class EscenaPerfil
+    class EscenaRegister
+    class EscenaRuleta
+    class EscenaSerieDetalls
+    class EscenaTemporadesDetalls
+    class EscenaTriviaJoc
+    class EscenaValorarObra
+}
+
+package resources {
+    class ResourcesFacade
+}
+
+package model {
+    package ED {
+        class Llista<T>
+        class Quartet<T, V, K, Z>
+        class Quintet<T, U, V, W, X>
+        class Parell<T, V>
+        class Trio<T, V, K>
+    }
+
+    package quizz {
+        class Pregunta
+        class Resposta
+    }
+
+    class ModelFacade
+    interface Observer << interface >>
+
+    class PerfilPersona
+    class Persona
+    class PreguntaNotFound
+
+    class Seguretat
+    class ShowTVTimeCataleg
+    class ShowTVTimePersones
+    class Subject
+    class TemplateAddToWatchedHistory
+    class WatchNext
+    interface AddMemberStrategy << interface >>
+    interface AddMemberStrategyFactory << interface >>
+    class AddMemberStrategyImpl
+    class AddMemberViaCodi
+    class AddMemberViaQuizz
+    class AddMemberViaRuleta
+    class AddToWatchedHistoryEpisodi
+    class AddToWatchedHistoryPelicula
+    class AddToWatchedHistorySerie
+    interface AddToWatchedHistoryStrategy << interface >>
+    interface AddToWatchedHistoryStrategyFactory << interface >>
+    class AddToWatchedHistoryStrategyFactoryImpl
+    class AddToWatchedHistoryTemporada
+    class CarteraPersones
+
+    package cataleg {
+        class Temporada
+        class Tematica
+        class ContingutDigital
+        enum ContingutType << enumeration >>
+        class Episodi
+        class GrupInteres
+        class GrupInteresDinamic
+        class Pelicula
+        class Serie
+    }
+}
+
+package resources.service {
+    interface AbstractFactoryData << interface >>
+    class DataService
+    class FactoryDB
+    class FactoryMOCK
+}
+
+}
+
+AddMemberStrategyImpl                          -[#008200,dashed]-^  AddMemberStrategyFactory                      
+AddMemberViaCodi                               -[#008200,dashed]-^  AddMemberStrategy                             
+AddMemberViaQuizz                              -[#008200,dashed]-^  AddMemberStrategy                             
+AddMemberViaRuleta                             -[#008200,dashed]-^  AddMemberStrategy                             
+AddToWatchedHistoryEpisodi                     -[#000082,plain]-^  TemplateAddToWatchedHistory                   
+AddToWatchedHistoryPelicula                    -[#000082,plain]-^  TemplateAddToWatchedHistory                   
+AddToWatchedHistorySerie                       -[#000082,plain]-^  TemplateAddToWatchedHistory                   
+AddToWatchedHistoryStrategyFactoryImpl         -[#008200,dashed]-^  AddToWatchedHistoryStrategyFactory            
+AddToWatchedHistoryTemporada                   -[#000082,plain]-^  TemplateAddToWatchedHistory
+DAOEntity                                      -[#008200,plain]-^  DAO
+DAOEpisodi                                     -[#008200,plain]-^  DAOEntity                                     
+DAOEpisodiDB                                   -[#008200,dashed]-^  DAOEpisodi                                    
+DAOEpisodiMOCK                                 -[#008200,dashed]-^  DAOEpisodi                                    
+DAOGrupInteres                                 -[#008200,plain]-^  DAOEntity                                     
+DAOGrupInteresDB                               -[#008200,dashed]-^  DAOGrupInteres                                
+DAOGrupInteresMOCK                             -[#008200,dashed]-^  DAOGrupInteres                                
+DAOPelicula                                    -[#008200,plain]-^  DAOEntity                                     
+DAOPeliculaDB                                  -[#008200,dashed]-^  DAOPelicula                                   
+DAOPeliculaMOCK                                -[#008200,dashed]-^  DAOPelicula                                   
+DAOPersona                                     -[#008200,plain]-^  DAOEntity                                     
+DAOPersonaDB                                   -[#008200,dashed]-^  DAOPersona                                    
+DAOPersonaMOCK                                 -[#008200,dashed]-^  DAOPersona                                    
+DAOPregunta                                    -[#008200,plain]-^  DAOEntity                                     
+DAOPreguntaDB                                  -[#008200,dashed]-^  DAOPregunta                                   
+DAORelacioDB                                   -[#008200,dashed]-^  DAO                                           
+DAORelacioFollowerGrupInteres                  -[#008200,plain]-^  DAO                                           
+DAORelacioFollowerGrupInteresDB                -[#000082,plain]-^  DAORelacioDB                                  
+DAORelacioFollowerGrupInteresDB                -[#008200,dashed]-^  DAORelacioFollowerGrupInteres                 
+DAORelacioFollowerGrupInteresMOCK              -[#008200,dashed]-^  DAORelacioFollowerGrupInteres                 
+DAORelacioFollowerGrupInteresMOCK              -[#000082,plain]-^  DAORelacioMOCK                                
+DAORelacioGrupInteresCategoriaPregunta         -[#008200,plain]-^  DAO                                           
+DAORelacioGrupInteresCategoriaPreguntaDB       -[#000082,plain]-^  DAORelacioDB                                  
+DAORelacioGrupInteresCategoriaPreguntaDB       -[#008200,dashed]-^  DAORelacioGrupInteresCategoriaPregunta        
+DAORelacioGrupInteresPelicula                  -[#008200,plain]-^  DAO                                           
+DAORelacioGrupInteresPeliculaDB                -[#000082,plain]-^  DAORelacioDB                                  
+DAORelacioGrupInteresPeliculaDB                -[#008200,dashed]-^  DAORelacioGrupInteresPelicula                 
+DAORelacioGrupInteresSerie                     -[#008200,plain]-^  DAO                                           
+DAORelacioGrupInteresSerieDB                   -[#000082,plain]-^  DAORelacioDB                                  
+DAORelacioGrupInteresSerieDB                   -[#008200,dashed]-^  DAORelacioGrupInteresSerie                    
+DAORelacioGrupInteresSerieMOCK                 -[#008200,dashed]-^  DAORelacioGrupInteresSerie                    
+DAORelacioGrupInteresSerieMOCK                 -[#000082,plain]-^  DAORelacioMOCK                                
+DAORelacioMOCK                                 -[#008200,dashed]-^  DAO                                           
+DAORelacioMembreGrupInteres                    -[#008200,plain]-^  DAO                                           
+DAORelacioMembreGrupInteresDB                  -[#000082,plain]-^  DAORelacioDB                                  
+DAORelacioMembreGrupInteresDB                  -[#008200,dashed]-^  DAORelacioMembreGrupInteres                   
+DAORelacioMembreGrupInteresMOCK                -[#000082,plain]-^  DAORelacioMOCK                                
+DAORelacioMembreGrupInteresMOCK                -[#008200,dashed]-^  DAORelacioMembreGrupInteres                   
+DAORelacioPersonaEpisodiValoracioEstrelles     -[#008200,plain]-^  DAO                                           
+DAORelacioPersonaEpisodiValoracioEstrellesDB   -[#000082,plain]-^  DAORelacioDB                                  
+DAORelacioPersonaEpisodiValoracioEstrellesDB   -[#008200,dashed]-^  DAORelacioPersonaEpisodiValoracioEstrelles    
+DAORelacioPersonaEpisodiValoracioLikes         -[#008200,plain]-^  DAO                                           
+DAORelacioPersonaEpisodiValoracioLikesDB       -[#000082,plain]-^  DAORelacioDB                                  
+DAORelacioPersonaEpisodiValoracioLikesDB       -[#008200,dashed]-^  DAORelacioPersonaEpisodiValoracioLikes        
+DAORelacioPersonaEpisodiValoracioPunts         -[#008200,plain]-^  DAO                                           
+DAORelacioPersonaEpisodiValoracioPuntsDB       -[#000082,plain]-^  DAORelacioDB                                  
+DAORelacioPersonaEpisodiValoracioPuntsDB       -[#008200,dashed]-^  DAORelacioPersonaEpisodiValoracioPunts        
+DAORelacioPersonaPeliculaValoracioEstrelles    -[#008200,plain]-^  DAO                                           
+DAORelacioPersonaPeliculaValoracioEstrellesDB  -[#000082,plain]-^  DAORelacioDB                                  
+DAORelacioPersonaPeliculaValoracioEstrellesDB  -[#008200,dashed]-^  DAORelacioPersonaPeliculaValoracioEstrelles   
+DAORelacioPersonaPeliculaValoracioLikes        -[#008200,plain]-^  DAO                                           
+DAORelacioPersonaPeliculaValoracioLikesDB      -[#000082,plain]-^  DAORelacioDB                                  
+DAORelacioPersonaPeliculaValoracioLikesDB      -[#008200,dashed]-^  DAORelacioPersonaPeliculaValoracioLikes       
+DAORelacioPersonaPeliculaValoracioPunts        -[#008200,plain]-^  DAO                                           
+DAORelacioPersonaPeliculaValoracioPuntsDB      -[#000082,plain]-^  DAORelacioDB                                  
+DAORelacioPersonaPeliculaValoracioPuntsDB      -[#008200,dashed]-^  DAORelacioPersonaPeliculaValoracioPunts       
+DAORelacioPersonaWatchedEpisodi                -[#008200,plain]-^  DAO                                           
+DAORelacioPersonaWatchedEpisodiDB              -[#000082,plain]-^  DAORelacioDB                                  
+DAORelacioPersonaWatchedEpisodiDB              -[#008200,dashed]-^  DAORelacioPersonaWatchedEpisodi               
+DAORelacioPersonaWatchedPelicula               -[#008200,plain]-^  DAO                                           
+DAORelacioPersonaWatchedPeliculaDB             -[#000082,plain]-^  DAORelacioDB                                  
+DAORelacioPersonaWatchedPeliculaDB             -[#008200,dashed]-^  DAORelacioPersonaWatchedPelicula              
+DAORelacioPersonaWatchedSerie                  -[#008200,plain]-^  DAO                                           
+DAORelacioPersonaWatchedSerieDB                -[#000082,plain]-^  DAORelacioDB                                  
+DAORelacioPersonaWatchedSerieDB                -[#008200,dashed]-^  DAORelacioPersonaWatchedSerie                 
+DAORelacioPersonaWatchedTemporada              -[#008200,plain]-^  DAO                                           
+DAORelacioPersonaWatchedTemporadaDB            -[#000082,plain]-^  DAORelacioDB                                  
+DAORelacioPersonaWatchedTemporadaDB            -[#008200,dashed]-^  DAORelacioPersonaWatchedTemporada             
+DAORelacioPreguntaResposta                     -[#008200,plain]-^  DAO                                           
+DAORelacioTematicaGrupInteres                  -[#008200,plain]-^  DAO                                           
+DAORelacioTematicaGrupInteresDB                -[#000082,plain]-^  DAORelacioDB                                  
+DAORelacioTematicaGrupInteresDB                -[#008200,dashed]-^  DAORelacioTematicaGrupInteres                 
+DAORelacioTematicaGrupInteresMOCK              -[#000082,plain]-^  DAORelacioMOCK                                
+DAORelacioTematicaGrupInteresMOCK              -[#008200,dashed]-^  DAORelacioTematicaGrupInteres                 
+DAORelacioTematicaPelicula                     -[#008200,plain]-^  DAO                                           
+DAORelacioTematicaPeliculaDB                   -[#000082,plain]-^  DAORelacioDB                                  
+DAORelacioTematicaPeliculaDB                   -[#008200,dashed]-^  DAORelacioTematicaPelicula                    
+DAORelacioTematicaPeliculaMOCK                 -[#000082,plain]-^  DAORelacioMOCK                                
+DAORelacioTematicaPeliculaMOCK                 -[#008200,dashed]-^  DAORelacioTematicaPelicula                    
+DAORelacioTematicaSerie                        -[#008200,plain]-^  DAO                                           
+DAORelacioTematicaSerieDB                      -[#000082,plain]-^  DAORelacioDB                                  
+DAORelacioTematicaSerieDB                      -[#008200,dashed]-^  DAORelacioTematicaSerie                       
+DAORelacioTematicaSerieMOCK                    -[#000082,plain]-^  DAORelacioMOCK                                
+DAORelacioTematicaSerieMOCK                    -[#008200,dashed]-^  DAORelacioTematicaSerie                       
+DAOResposta                                    -[#008200,plain]-^  DAOEntity                                     
+DAORespostaDB                                  -[#008200,dashed]-^  DAOResposta                                   
+DAOSerie                                       -[#008200,plain]-^  DAOEntity                                     
+DAOSerieDB                                     -[#008200,dashed]-^  DAOSerie                                      
+DAOSerieMOCK                                   -[#008200,dashed]-^  DAOSerie                                      
+DAOTematica                                    -[#008200,plain]-^  DAOEntity                                     
+DAOTematicaDB                                  -[#008200,dashed]-^  DAOTematica                                   
+DAOTematicaMOCK                                -[#008200,dashed]-^  DAOTematica                                   
+DAOTemporada                                   -[#008200,plain]-^  DAOEntity                                     
+DAOTemporadaDB                                 -[#008200,dashed]-^  DAOTemporada                                  
+DAOTemporadaMOCK                               -[#008200,dashed]-^  DAOTemporada
+Episodi                                        -[#000082,plain]-^  ContingutDigital
+EscenaEpisodiDetalls                           -[#000082,plain]-^  Escena                                        
+EscenaEpisodisSelector                         -[#000082,plain]-^  Escena                                        
+EscenaInvitacioCodi                            -[#000082,plain]-^  Escena                                        
+EscenaLogin                                    -[#000082,plain]-^  Escena                                        
+EscenaMain                                     -[#000082,plain]-^  Escena                                        
+EscenaMain                                     -[#008200,dashed]-^  Observer                                      
+EscenaMenuAccessos                             -[#000082,plain]-^  Escena                                        
+EscenaPelliculaDetalls                         -[#000082,plain]-^  Escena                                        
+EscenaPerfil                                   -[#000082,plain]-^  Escena                                        
+EscenaPerfil                                   -[#008200,dashed]-^  Observer                                      
+EscenaRegister                                 -[#000082,plain]-^  Escena                                        
+EscenaRuleta                                   -[#000082,plain]-^  Escena                                        
+EscenaSerieDetalls                             -[#000082,plain]-^  Escena                                        
+EscenaTemporadesDetalls                        -[#000082,plain]-^  Escena                                        
+EscenaTriviaJoc                                -[#000082,plain]-^  Escena                                        
+EscenaValorarObra                              -[#000082,plain]-^  Escena
+FactoryDB                                      -[#008200,dashed]-^  AbstractFactoryData
+FactoryMOCK                                    -[#008200,dashed]-^  AbstractFactoryData
+Pelicula                                       -[#000082,plain]-^  ContingutDigital                              
+PerfilPersona                                  -[#000082,plain]-^  Subject                                       
+Serie                                          -[#000082,plain]-^  ContingutDigital                              
+TemplateAddToWatchedHistory                    -[#008200,dashed]-^  AddToWatchedHistoryStrategy                   
+Temporada                                      -[#000082,plain]-^  ContingutDigital                              
+
+
+
+
+
+
+
+
+
+Controller --> ResourcesFacade
+Controller --> SessionMemory
+Controller --> ModelFacade
+Controller --> ShowTVTimeCataleg
+Controller --> ShowTVTimePersones
+Controller ..> MessagesCAT: uses
+
+AppMain --> Controller
+AppMain --> Vista
+
+ContingutDigital --> Tematica
+Episodi --> Tematica
+
+GrupInteres --> Tematica
+GrupInteres --> ContingutDigital
+GrupInteres --> GrupInteresDinamic
+
+GrupInteresDinamic --> Parell
+GrupInteresDinamic --> Trio
+GrupInteresDinamic --> Pregunta
+GrupInteresDinamic --> Persona
+Pregunta --> Resposta
+
+Serie --> Temporada
+Temporada --> Episodi
+
+AddMemberStrategyImpl --> AddMemberStrategy
+AddToWatchedHistoryStrategyFactoryImpl --> AddToWatchedHistoryStrategy
+
+CarteraPersones --> Persona
+
+ModelFacade --> ShowTVTimeCataleg
+ModelFacade --> ShowTVTimePersones
+
+PerfilPersona --> Parell
+PerfilPersona --> Episodi
+PerfilPersona --> WatchNext
+
+Persona --> PerfilPersona
+
+ShowTVTimeCataleg --> Serie
+ShowTVTimeCataleg --> Pelicula
+ShowTVTimeCataleg --> GrupInteres
+ShowTVTimeCataleg --> Tematica
+
+ShowTVTimePersones --> CarteraPersones
+
+Subject --> Observer
+
+WatchNext --> Episodi
+
+ResourcesFacade --> AbstractFactoryData
+ResourcesFacade --> DataService
+ResourcesFacade -->  ShowTVTimeCataleg
+ResourcesFacade -->  ShowTVTimePersones
+ResourcesFacade --> ModelFacade
+
+@enduml
